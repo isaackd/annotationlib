@@ -155,6 +155,11 @@ export interface Annotation {
 	style?: AnnotationStyle;
 
 	/**
+	 * The author of the annotation, if present.
+	 */
+	author?: string;
+
+	/**
 	 * The text shown inside the annotation.
 	 */
 	text?: string;
@@ -263,6 +268,9 @@ export function parseAnnotation(annotationElement: Element): Annotation | null {
 	if (attributes.style) {
 		annotation.style = attributes.style;
 	}
+	if (attributes.author) {
+		annotation.author = attributes.author;
+	}
 	if (text) {
 		annotation.text = text;
 	}
@@ -352,10 +360,12 @@ function getAttributesFromBase(base: Element): {
 	id: string;
 	type: AnnotationType;
 	style: AnnotationStyle;
+	author?: string;
 } {
 	const id = base.getAttribute("id");
 	const type = base.getAttribute("type");
 	const style = base.getAttribute("style");
+	const author = base.getAttribute("author") || undefined;
 
 	if (!id) {
 		throw new Error('Missing "id" attribute in base');
@@ -369,7 +379,7 @@ function getAttributesFromBase(base: Element): {
 		throw new Error(`Invalid value in attribute element: type = ${type}`);
 	}
 
-	return { id, type, style };
+	return { id, type, style, author };
 }
 
 /**
